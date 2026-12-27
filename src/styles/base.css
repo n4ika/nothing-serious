@@ -1,0 +1,11 @@
+/* Fonts, text sizes, links, focus outlines */
+
+body {
+    font-family: var(--font-courier-prime), sans-serif;
+    color: var(--ink);
+    background-color: var(--paper);
+}
+
+h1 {
+    font-family: var(--font-anton), sans-serif;
+}

@@ -1,11 +1,135 @@
 /* Fonts, text sizes, links, focus outlines */
 
-body {
-    font-family: var(--font-courier-prime), sans-serif;
-    color: var(--ink);
-    background-color: var(--paper);
+/* Sizes used in more than one place */
+:root {
+    --page-width: 560px;
+    --page-height: 800px;
+    --page-padding: 44px;
+
+    --text-body: 19px;
+    --text-small: 17px;
+    --text-hand: 30px
 }
 
-h1 {
+/* Make widths include padding and borders */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-courier-prime), monospace;
+    font-size: var(--text-body);
+    line-height: 1.4;
+    color: var(--ink);
+    background: var(--desk) url("/desk.jpg") center top / 1280px auto repeat;
+}
+
+/* Headlines. Anton ony comes in one weight */
+h1,
+h2,
+h3 {
+    margin: 0;
     font-family: var(--font-anton), sans-serif;
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+p {
+    margin: 0 0 1em;
+}
+
+/* Links */
+a {
+    color: var(--purple);
+    font-weight: 700;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+}
+
+a:hover {
+    color: var(--wine);
+}
+
+/* Two colors to allow outlines to show up on light and dark pages */
+:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 7px var(--ink);
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+
+img,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+/* Other lettering */
+.handwriting {
+    font-family: var(--font-permanent-marker), cursive;
+    font-size: var(--text-hand);
+    line-height: 1.28;
+    color: var(--purple);
+}
+
+.typewriter {
+    font-family: var(--font-special-elite), monospace;
+    font-size: 18px;
+    line-height: 1.28;
+}
+
+/* On wine, purple, and ink pages */
+.on-dark {
+    color: var(--paper);
+}
+
+.on-dark a,
+.on-dark .handwriting {
+    color: var(--gold);
+}
+
+/* Hidden on screen, still read out by screen readers */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+/* Phones and small windows */
+@media (max-width: 1199px) {
+    :root {
+        --page-padding: 20px;
+        --text-body: 17px;
+        --text-small: 16px;
+        --text-hand: 25px;
+    }
+}
+/* People who ask their device for less movement */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
 }

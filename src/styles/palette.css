@@ -1,13 +1,26 @@
 /* Every colour named as variable */
 :root {
     --night: #2a2142;
-    --desk: #120d1f;
     --periwinkle: #aab4ff;
     --purple: #4a2a7a;
     --wine: #a82a58;
     --gold: #e2b94c;
-    --orange: #cf7430;
     --paper: #f5f0e4;
-    --ink: #1a1a1a;
+
+    /* Helpers */
+    --desk: #120d1f; /* shows while the desk picture loads */
+    --orange: #cf7430; /* duck beak */
+    --ink: #1a1a1a; /* text and rough edges */
+    --white: #ffffff; /* cards and torn paper */
+    --lilac: #d3d2fb; /* pale dots on periwinkle pages */
+    --rule: #aab4ff; /* the lines on ruled paper */
+    --edge: #d2d2c1; /* the thin sheet edge under the zine */
+
+    /* Shadows */
+    --shadow-zine: 0 0.5px 1px rgb(5 3 13 / 50%),
+    1px 2px 5px rgb(5 3 13 / 40%),
+    3px 9px 20px rgb(5 3 13 / 40%);
+
+    --shadow-sticker: 4px 4px 0 var(--ink)
 }
 
